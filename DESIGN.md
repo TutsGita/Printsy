@@ -1,0 +1,18 @@
+# Visual: sóbrio, inspirado no Obsidian (versão C, aprovada em 29/12/2026)
+- Barra única abaixo da área: painel liso #262626, borda #3f3f3f, cantos de 8. Sem textura nem enfeite.
+- Roxo #8a5cf5 só em ferramenta ativa, contorno da área e botão principal (Copiar, #7040dd). Todo o resto em cinza.
+- Fundo de janela e dica #1e1e1e, botão #363636, texto #dadada, secundário #a3a3a3, desligado #5c5c5c.
+- Alças da área: quadrados brancos com contorno roxo. Moldura: #e9e7ef com sombra leve.
+- Fonte: Segoe UI. Ícones de traço único; `design/gerar_arte.py` gera `src/arte.h`. O ícone do programa é próprio (cantos de captura), sem imitar o logo do Obsidian.
+- Só ícones na barra; nome e tecla aparecem ao passar o mouse. Canto marcado indica botão com segunda opção.
+- Anotação escolhida: bolinhas brancas com contorno roxo em seta, linha, caixa, círculo, nota, tarja e blur (redondas, para não confundir com as da área); contorno tracejado roxo sobre branco em texto, número e risco. Texto com fundo: faixa na cor escolhida, letra branca ou escura conforme o contraste.
+- Várias escolhidas: contorno tracejado em cada uma. Laço de seleção: roxo translúcido. Alvo em que a seta vai grudar: contorno roxo.
+- Nota adesiva: bloco liso e cantos quase retos, amarelo #e0b03a de início, letra escura; guarda cor separada das outras ferramentas.
+- Conta-gotas: mora no painel de cor, sem botão na barra. Lupa em cartão escuro ao lado do ponto, com a tela limpa por trás. Cor fora da paleta aparece como um ponto junto do ícone.
+- Caderno do Obsidian: cartão #262626, campos #1e1e1e com contorno roxo no que está ativo, cores em botões pequenos, Enviar em roxo.
+- Alça da barra: seis pontos #7a7a7a à esquerda. Salvar tem duas partes, com a setinha separada por um fio. Controle sem efeito fica apagado e a dica diz por quê.
+- Botão principal com o mouse em cima: #7c4ee4 (letra branca legível). Menus do Windows no tema escuro.
+- Aviso (programa ativo, salvo, texto copiado, Obsidian): cartão escuro no canto inferior direito, some em cerca de 3 s e não tira o teclado de quem está digitando.
+- Anotações (refinadas em 31/12/2026): seta cheia, fina na cauda e fechada na ponta; risco em curva; contorno claro ou escuro e sombra leve no texto; cantos suaves na caixa. Tarja fica de canto reto, para não deixar ponta de imagem aparecer.
+- Marca-texto: amarelo próprio #ffd84d, separado da cor das outras ferramentas. Tinge o fundo claro e acende o escuro, sem cobrir a letra.
+- Página do projeto: capa em `design/capa.html`; as telas saem do próprio programa com `testes/saida/teste.exe /telas`.

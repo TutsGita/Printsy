@@ -1,0 +1,46 @@
+# Ao receber uma etiqueta de versão (v1.0.0), testa, monta os arquivos, registra a origem deles
+# e deixa o lançamento como rascunho. Publicar é um clique manual na página de Releases.
+name: Lançamento
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Conferir a versão
+        run: |
+          $codigo = (Select-String src/versao.h -Pattern 'VERSAO_TXT "([^"]+)"').Matches[0].Groups[1].Value
+          if ("v$codigo" -ne $env:GITHUB_REF_NAME) { throw "A etiqueta é $env:GITHUB_REF_NAME, mas o código diz $codigo." }
+          if (!(Test-Path "docs/lancamentos/$codigo.md")) { throw "Falta docs/lancamentos/$codigo.md." }
+          "VERSAO=$codigo" >> $env:GITHUB_ENV
+      - name: Baixar o compilador
+        run: ./preparar.ps1
+      - name: Testar
+        run: |
+          ./build.ps1 -Teste
+          ./testes/saida/teste.exe
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Montar instalador e zip
+        run: ./empacotar.ps1
+      - name: Registrar a origem dos arquivos
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.exe
+            dist/*.zip
+      - name: Criar o rascunho do lançamento
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME --draft --verify-tag --title "Printsy $env:VERSAO" `
+            --notes-file "docs/lancamentos/$env:VERSAO.md" `
+            "dist/Printsy-$env:VERSAO-Instalador.exe" "dist/Printsy-$env:VERSAO-portatil.zip" dist/SHA256SUMS.txt

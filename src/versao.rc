@@ -1,0 +1,27 @@
+// Dados que o Windows mostra em Propriedades > Detalhes. Quem inclui define ARQUIVO e DESCRICAO.
+#include "versao.h"
+1 VERSIONINFO
+FILEVERSION VERSAO_NUM
+PRODUCTVERSION VERSAO_NUM
+FILEOS 0x40004
+FILETYPE 1
+{
+    BLOCK "StringFileInfo"
+    {
+        BLOCK "041604B0"
+        {
+            VALUE "CompanyName", "TutsGita"
+            VALUE "FileDescription", DESCRICAO
+            VALUE "FileVersion", VERSAO_TXT
+            VALUE "InternalName", ARQUIVO
+            VALUE "LegalCopyright", "© 2026 TutsGita. Licença MIT."
+            VALUE "OriginalFilename", ARQUIVO
+            VALUE "ProductName", "Printsy"
+            VALUE "ProductVersion", VERSAO_TXT
+        }
+    }
+    BLOCK "VarFileInfo"
+    {
+        VALUE "Translation", 0x416, 1200
+    }
+}

@@ -1,0 +1,14 @@
+# ferramentas e resultados de compilação
+/ferramentas/
+/pronto/
+/dist/
+/testes/saida/
+
+# configuração pessoal do programa
+printsy.ini
+
+# anotações internas de trabalho
+/ESTADO.md
+
+# geradas por testes\saida\teste.exe /telas
+/design/telas/*.png
