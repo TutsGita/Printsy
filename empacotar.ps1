@@ -30,6 +30,6 @@ if ($LASTEXITCODE) { throw 'O instalador falhou.' }
 $somas = foreach ($a in "Printsy-$versao-Instalador.exe", "Printsy-$versao-portatil.zip") {
     (Get-FileHash "$r\dist\$a" -Algorithm SHA256).Hash.ToLower() + "  $a"
 }
-[IO.File]::WriteAllLines("$r\dist\SHA256SUMS.txt", [string[]]$somas)
+[IO.File]::WriteAllText("$r\dist\SHA256SUMS.txt", ($somas -join "`n") + "`n")
 Get-ChildItem "$r\dist" -File | ForEach-Object { '{0}: {1:N0} KB' -f $_.Name, ($_.Length / 1KB) }
 exit 0
